@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SEO Audit & Action Plan — Analyze your website's SEO health, discover critical issues, and get a prioritized action plan to boost your rankings." />
+  <meta name="keywords" content="SEO audit, action plan, website SEO, search engine optimization, SEO checker" />
+  <meta name="author" content="SEO Audit Pro" />
+  <title>SEO Audit Pro — Analyze. Prioritize. Rank.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────────── HEADER ───────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">SEO<strong>Audit</strong>Pro</span>
+      </div>
+      <nav class="nav">
+        <a href="#audit">Audit</a>
+        <a href="#features">Features</a>
+        <a href="#action-plan">Action Plan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="cta-nav" onclick="scrollToAudit()">Run Free Audit</button>
+    </div>
+  </header>
+
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Free · Instant · Comprehensive
+      </div>
+      <h1 class="hero-title">
+        Your site's<br />
+        <em>SEO health</em><br />
+        laid bare.
+      </h1>
+      <p class="hero-sub">
+        Enter any URL and get a full SEO audit with a prioritized,<br />
+        step-by-step action plan — in seconds.
+      </p>
+      <div class="hero-input-wrap" id="audit">
+        <div class="input-group">
+          <span class="input-icon">🔍</span>
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="https://yourwebsite.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="auditBtn" onclick="runAudit()">
+            <span class="btn-label">Analyze Now</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <p class="input-hint">No sign-up required. Works on any public URL.</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">47</span>
+        <span class="stat-label">SEO signals checked</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">< 5s</span>
+        <span class="stat-label">Average audit time</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Actionable results</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── AUDIT RESULTS ───────────── -->
+  <section class="results-section hidden" id="resultsSection">
+    <div class="results-header">
+      <div class="results-meta">
+        <span class="results-url" id="resultsUrl"></span>
+        <span class="results-timestamp" id="resultsTimestamp"></span>
+      </div>
+      <button class="btn-export" onclick="exportReport()">
+        ↓ Export Report
+      </button>
+    </div>
+
+    <!-- Score Ring -->
+    <div class="score-overview">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 140 140">
+          <circle class="ring-bg" cx="70" cy="70" r="58" />
+          <circle class="ring-fill" id="scoreRing" cx="70" cy="70" r="58"
+            stroke-dasharray="364.4"
+            stroke-dashoffset="364.4" />
+        </svg>
+        <div class="score-inner">
+          <span class="score-number" id="scoreNumber">0</span>
+          <span class="score-label">/ 100</span>
+        </div>
+      </div>
+      <div class="score-breakdown">
+        <div class="breakdown-item" id="breakTech">
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-fill" style="width:0%"></div>
+          </div>
+          <span class="breakdown-label">Technical</span>
+          <span class="breakdown-val">—</span>
+        </div>
+        <div class="breakdown-item" id="breakContent">
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-fill" style="width:0%"></div>
+          </div>
+          <span class="breakdown-label">Content</span>
+          <span class="breakdown-val">—</span>
+        </div>
+        <div class="breakdown-item" id="breakOnPage">
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-fill" style="width:0%"></div>
+          </div>
+          <span class="breakdown-label">On-Page</span>
+          <span class="breakdown-val">—</span>
+        </div>
+        <div class="breakdown-item" id="breakPerf">
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-fill" style="width:0%"></div>
+          </div>
+          <span class="breakdown-label">Performance</span>
+          <span class="breakdown-val">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Issues Grid -->
+    <div class="issues-section" id="issuesSection">
+      <h2 class="section-title">Audit Findings</h2>
+      <div class="issues-filter">
+        <button class="filter-btn active" data-filter="all" onclick="filterIssues('all', this)">All</button>
+        <button class="filter-btn" data-filter="critical" onclick="filterIssues('critical', this)">🔴 Critical</button>
+        <button class="filter-btn" data-filter="warning" onclick="filterIssues('warning', this)">🟡 Warnings</button>
+        <button class="filter-btn" data-filter="pass" onclick="filterIssues('pass', this)">🟢 Passed</button>
+      </div>
+      <div class="issues-grid" id="issuesGrid"></div>
+    </div>
+
+    <!-- Action Plan -->
+    <div class="action-plan-section" id="action-plan">
+      <h2 class="section-title">Prioritized Action Plan</h2>
+      <p class="section-sub">Fix these issues in order for maximum ranking impact.</p>
+      <div class="action-list" id="actionList"></div>
+    </div>
+  </section>
+
+  <!-- ───────────── FEATURES ───────────── -->
+  <section class="features-section" id="features">
+    <div class="features-header">
+      <p class="eyebrow">What we check</p>
+      <h2>47 SEO signals.<br />Zero fluff.</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">⚙️</div>
+        <h3>Technical SEO</h3>
+        <p>Crawlability, robots.txt, sitemap, HTTPS, canonical tags, structured data, hreflang, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📝</div>
+        <h3>Content Quality</h3>
+        <p>Keyword density, thin content detection, duplicate content, readability score, and heading structure.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🔗</div>
+        <h3>On-Page Factors</h3>
+        <p>Title tags, meta descriptions, Open Graph, alt text, internal link depth, and URL structure.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Core Web Vitals (LCP, CLS, FID), page speed, image optimization, and render-blocking resources.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📱</div>
+        <h3>Mobile Readiness</h3>
+        <p>Responsive design check, tap-target sizing, viewport configuration, and mobile page speed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Security & Trust</h3>
+        <p>SSL validity, mixed content, HSTS, safe browsing status, and domain authority signals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── HOW IT WORKS ───────────── -->
+  <section class="how-section">
+    <div class="how-inner">
+      <p class="eyebrow">Process</p>
+      <h2>Three steps to better rankings</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div class="step-content">
+            <h3>Enter Your URL</h3>
+            <p>Paste any public URL — homepage, landing page, or blog post. No account needed.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div class="step-content">
+            <h3>Get Your Audit</h3>
+            <p>We scan 47 SEO signals across technical, content, on-page, and performance categories.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div class="step-content">
+            <h3>Follow the Plan</h3>
+            <p>A prioritized action list tells you exactly what to fix first for the fastest ranking gains.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FAQ ───────────── -->
+  <section class="faq-section" id="faq">
+    <div class="faq-inner">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is this tool really free?
+            <span class="faq-arrow">↓</span>
+          </button>
+          <div class="faq-a">Yes — completely free, no sign-up, no credit card. Run as many audits as you need.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How accurate is the SEO score?
+            <span class="faq-arrow">↓</span>
+          </button>
+          <div class="faq-a">Our scoring model is based on publicly documented Google ranking factors and best practices from industry research. It's a strong indicator but not a guarantee of rankings.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I audit password-protected pages?
+            <span class="faq-arrow">↓</span>
+          </button>
+          <div class="faq-a">Not currently. The tool only audits publicly accessible pages — which is also what Google can crawl.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I export the report?
+            <span class="faq-arrow">↓</span>
+          </button>
+          <div class="faq-a">Yes! After your audit, click "Export Report" to download a full JSON summary you can share with your team or developer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FOOTER ───────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">◈</span>
+        <span>SEO<strong>Audit</strong>Pro</span>
+      </div>
+      <p class="footer-copy">Built for marketers, developers, and founders who take search seriously.</p>
+      <p class="footer-legal">© 2026 SEOAuditPro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
